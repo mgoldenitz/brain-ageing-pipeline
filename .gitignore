@@ -11,3 +11,24 @@ thumbnails/
 # Writing notes
 style-samples.md
 writing-style.md
+
+# Tool and environment folders
+.venv/
+.pytest_cache/
+.ruff_cache/
+.codex/
+.vscode/
+.idea/
+
+# Knowledge-graph output (generated, not tracked)
+graphify-out/
+
+# Databases and generated media (tracked files stay tracked)
+*.db
+*.sqlite
+*.mp4
+*.gif
+*.webm
+
+# Raw imaging files
+*.nii
