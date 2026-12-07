@@ -1,0 +1,16 @@
+# Pinned versions for the analysis scripts, tests and lint.
+# Versions were read from the project environment (WSL Ubuntu-24.04, ~/brainenv,
+# Python 3.12.3) on 2026-12-07 with pip list. ruff was installed fresh that day.
+numpy==2.5.3
+pandas==3.0.6
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+neuroCombat==0.2.12
+nibabel==5.4.2
+pillow==12.3.0
+
+# Tests and lint
+pytest==9.2.0
+ruff==0.17.6

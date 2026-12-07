@@ -1,0 +1,7 @@
+# Lint rules for the pipeline. Only real errors are checked: syntax errors, names that are
+# undefined, unused imports and similar. Style rules are off on purpose, so the research
+# scripts are not rewritten for style. Fixed: F541 (f-strings with no placeholders).
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]
