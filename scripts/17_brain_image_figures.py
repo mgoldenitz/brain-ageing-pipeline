@@ -38,6 +38,7 @@ import matplotlib.patches
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from pipeline_rules import robust_z
 
 try:
     import nibabel as nib
@@ -63,11 +64,6 @@ TISSUE = ["#000000", "#4f9fd9", "#9b9b9b", "#f2f2f2"]   # background, CSF, grey,
 BG, FG = "black", "white"
 
 kind = lambda s: s if s == "BrStem" else s[2:]
-
-
-def robust_z(x):
-    med = x.median()
-    return (x - med) / ((x - med).abs().median() * 1.4826)
 
 
 # ---- Choose the good scan --------------------------------------------------------------

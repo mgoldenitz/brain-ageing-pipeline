@@ -43,6 +43,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from pipeline_rules import robust_z
 
 try:
     import nibabel as nib
@@ -70,11 +71,6 @@ NAME = {"Thal": "thalamus", "Caud": "caudate", "Puta": "putamen", "Pall": "palli
 
 def kind(s):
     return s if s == "BrStem" else s[2:]
-
-
-def robust_z(x):
-    med = x.median()
-    return (x - med) / ((x - med).abs().median() * 1.4826)
 
 
 # ---- 1. Flagged scans (same rule as 14_unblind.py section 5) -----------------------------

@@ -29,6 +29,7 @@ import sys
 import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
+from pipeline_rules import robust_z
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT / "data"
@@ -45,12 +46,6 @@ def read_ratings(name):
     for c in ["whole_brain_rating", "subcortical_rating"]:
         r[c] = pd.to_numeric(r[c], errors="coerce")
     return r
-
-
-def robust_z(x):
-    med = x.median()
-    mad = (x - med).abs().median() * 1.4826
-    return (x - med) / mad
 
 
 # ---- 1. Checks ----------------------------------------------------------------------------

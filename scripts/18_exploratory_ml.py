@@ -65,6 +65,7 @@ from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
+from pipeline_rules import SUB, apply_qc
 
 warnings.filterwarnings("ignore")
 PROJECT = Path(__file__).resolve().parent.parent
@@ -75,8 +76,6 @@ REPEATS, OUTER, INNER = (1, 5, 3) if QUICK else (5, 10, 5)
 N_PERM = 5 if QUICK else 20
 N_LC_SPLITS = 3 if QUICK else 10
 N_JOBS = -1
-SUB = ["L_Thal", "L_Caud", "L_Puta", "L_Pall", "L_Hipp", "L_Amyg", "L_Accu",
-       "R_Thal", "R_Caud", "R_Puta", "R_Pall", "R_Hipp", "R_Amyg", "R_Accu", "BrStem"]
 VOLS = ["gm", "wm", "csf"] + SUB
 PART = {"Thal": "thalamus", "Caud": "caudate", "Puta": "putamen", "Pall": "pallidum",
         "Hipp": "hippocampus", "Amyg": "amygdala", "Accu": "accumbens"}
@@ -88,14 +87,6 @@ NAMES = {"baseline": "Baseline", "ridge": "Ridge", "random_forest": "Random fore
 
 
 # ---- Same data rules, features and ComBat step as scripts/12_brain_age.py --------------------
-def apply_qc(d, variant="primary"):
-    d = d.copy()
-    wb, sc = d["qc_wb"], d["qc_sc"]
-    d = d[~(wb >= 2)]
-    d.loc[sc.loc[d.index] >= 2, SUB] = np.nan
-    return d
-
-
 def make_xy(d):
     d = d.dropna(subset=VOLS + ["age", "icv", "site", "sex"]).reset_index(drop=True)
     X = d[VOLS].div(d["icv"], axis=0)
@@ -371,7 +362,7 @@ for label, feats in [("", F), (" (age-adjusted)", F_age)]:
 top_n = int(round(0.05 * len(o)))
 report += [f"6. Outlier detection on the 18 volumes (n = {len(o)}; {sc_fail.sum()} subcortical and "
            f"{wb_fail.sum()} whole-brain QC failures)",
-           f"   AUC = how well the score ranks failures above passes (0.5 = chance);",
+           "   AUC = how well the score ranks failures above passes (0.5 = chance);",
            f"   'in top 5%' = failures among the {top_n} highest-scoring scans.",
            "   Method                                          AUC sub  top5% sub   AUC wb  top5% wb"]
 out = o[["subject", "site", "qc_wb", "qc_sc"]].copy()

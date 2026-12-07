@@ -138,4 +138,4 @@ print("\nEXPLORATORY - full-sample age effect (cm3/year) and detection rate by n
 print(pd.concat([info.round({"full_coef": 4, "full_t": 1, "full_p": 4}), wide.round(3)], axis=1).to_string())
 print("\nExaggeration ratio (median significant estimate / full-sample estimate) by n:")
 print(ratio.round(2).to_string())
-print(f"\nSaved results/real/sample_size_all_structures.csv and fig_sample_size_all_structures.png")
+print("\nSaved results/real/sample_size_all_structures.csv and fig_sample_size_all_structures.png")

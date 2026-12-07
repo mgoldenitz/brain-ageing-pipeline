@@ -77,6 +77,7 @@ from sklearn.linear_model import Ridge
 from sklearn.model_selection import GridSearchCV, KFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from pipeline_rules import SUB, apply_qc, bias_correct, h6_refined_rule
 
 warnings.filterwarnings("ignore")
 PROJECT = Path(__file__).resolve().parent.parent
@@ -89,24 +90,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 SEED = 42
 REPEATS, OUTER, INNER = (1, 5, 3) if QUICK else (5, 10, 5)
 N_JOBS = -1
-SUB = ["L_Thal", "L_Caud", "L_Puta", "L_Pall", "L_Hipp", "L_Amyg", "L_Accu",
-       "R_Thal", "R_Caud", "R_Puta", "R_Pall", "R_Hipp", "R_Amyg", "R_Accu", "BrStem"]
 VOLS = ["gm", "wm", "csf"] + SUB
 
 
-# ---- Data and QC rules (same rules as scripts/10_harmonise.py) -------------------------------
-def apply_qc(d, variant):
-    d = d.copy()
-    wb, sc = (d["qc_wb_first"], d["qc_sc_first"]) if variant == "first_pass" else (d["qc_wb"], d["qc_sc"])
-    limit = 1 if variant == "exclude_1s" else 2
-    if variant != "include_wb2":
-        d = d[~(wb >= limit)]
-    d.loc[sc.loc[d.index] >= limit, SUB] = np.nan
-    if variant == "no_iop":
-        d = d[d["site"] != "IOP"]
-    return d
-
-
+# ---- Data and QC rules: apply_qc and SUB come from scripts/pipeline_rules.py (shared with 10 and 18) -
 def make_xy(d, raw_volumes=False):
     """Complete cases; features = volumes / ICV (or raw volumes), plus site and sex for ComBat."""
     d = d.dropna(subset=VOLS + ["age", "icv", "site", "sex"]).reset_index(drop=True)
@@ -199,9 +186,7 @@ def nested_cv(X, y, combat, model_names, label):
                     best = est.best_estimator_ if hasattr(est, "best_estimator_") else est
                     p_tr = cross_val_predict(clone(best), Xtr, ytr,
                                              cv=KFold(INNER, shuffle=True, random_state=SEED + rep))
-                    a, b = np.polyfit(ytr, p_tr, 1)
-                    if a >= 0.1:
-                        pc = (p - b) / a
+                    pc = bias_correct(p, p_tr, ytr)
                 mae, r, r2 = metrics(yte, p)
                 mae_c, r_c, r2_c = metrics(yte, pc) if name != "baseline" else (np.nan,) * 3
                 folds.append(dict(analysis=label, repeat=rep, fold=k, model=name, n_test=len(te),
@@ -301,8 +286,7 @@ for s in sorted(set(sites)):
     print(f"  leave-one-site-out: {s} done", flush=True)
 loso = pd.DataFrame(loso_rows)
 loso["h6_preregistered_rule"] = loso["mae_leave_site_out"].mean() > loso["mae_within_site"].mean()
-loso["h6_refined_rule"] = bool(loso["skill_within_site"].mean() >= 0.10
-                               and loso["skill_leave_site_out"].mean() < loso["skill_within_site"].mean())
+loso["h6_refined_rule"] = h6_refined_rule(loso["skill_within_site"], loso["skill_leave_site_out"])
 loso.to_csv(OUT / "brainage_loso.csv", index=False)
 
 # ---- Exploratory ------------------------------------------------------------------------------------

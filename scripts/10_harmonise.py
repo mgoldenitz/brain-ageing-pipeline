@@ -34,31 +34,14 @@ import warnings
 import numpy as np
 import pandas as pd
 from neuroCombat import neuroCombat
+from pipeline_rules import SUB, apply_qc
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT / "data"
 SHUFFLED = "--shuffled" in sys.argv
 STEM = "analysis_shuffled" if SHUFFLED else "analysis_dataset"
 
-SUB = ["L_Thal", "L_Caud", "L_Puta", "L_Pall", "L_Hipp", "L_Amyg", "L_Accu",
-       "R_Thal", "R_Caud", "R_Puta", "R_Pall", "R_Hipp", "R_Amyg", "R_Accu", "BrStem"]
 WHOLE = ["gm", "wm", "csf"]
-
-
-def apply_qc(d, variant):
-    """Return the scans and volumes used by one analysis variant."""
-    d = d.copy()
-    wb, sc = d["qc_wb"], d["qc_sc"]
-    if variant == "first_pass":
-        wb, sc = d["qc_wb_first"], d["qc_sc_first"]
-    wb_limit = 1 if variant == "exclude_1s" else 2          # exclude ratings >= this
-    sc_limit = 1 if variant == "exclude_1s" else 2
-    if variant != "include_wb2":
-        d = d[~(wb >= wb_limit)]
-    d.loc[sc.loc[d.index] >= sc_limit, SUB] = np.nan
-    if variant == "no_iop":
-        d = d[d["site"] != "IOP"]
-    return d
 
 
 def combat(d, cols):

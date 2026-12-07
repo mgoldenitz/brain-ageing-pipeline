@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
+from pipeline_rules import robust_z
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA, QC = PROJECT / "data", PROJECT / "qc"
@@ -51,12 +52,6 @@ for _, r in df.iterrows():
             reasons[r.subject].append(f"implausible: {side} hippocampus {v:.0f} mm3")
 
 # 3. Left-right asymmetry, judged against the whole sample
-def robust_z(x):
-    x = pd.Series(x, dtype=float)
-    med = x.median()
-    mad = (x - med).abs().median() * 1.4826
-    return (x - med) / mad
-
 for p in pairs:
     L, R = df[f"L_{p}"], df[f"R_{p}"]
     ai = (L - R) / ((L + R) / 2)          # signed asymmetry index
@@ -130,4 +125,4 @@ print(f"Scans checked: {len(out)}")
 print(out["qc_auto"].value_counts().to_string())
 print(f"\nFlagged scans ({len(flagged)}):")
 print(out.loc[out["qc_auto"] != "pass", ["subject", "site", "age", "qc_auto", "qc_reasons"]].to_string(index=False))
-print(f"\nReview sheets: qc/sheets/review_sheet_*.png   Spot-check sheets: qc/sheets/random_sheet_*.png")
+print("\nReview sheets: qc/sheets/review_sheet_*.png   Spot-check sheets: qc/sheets/random_sheet_*.png")
