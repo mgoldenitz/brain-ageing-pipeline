@@ -26,7 +26,7 @@ Run these in the WSL Ubuntu terminal, from the project folder:
 
 ## How to reproduce
 
-The repository holds the code, the small QC record files and the results. It does not hold the IXI scans or the processed volumes, so the steps below rebuild them. Steps 2 to 6 need FSL and take many hours. Steps marked manual need your input. Run the steps in this order, from the project folder in WSL:
+The repository holds the code, the small QC record files and the results. It does not hold the IXI scans or the processed volumes, so the steps below rebuild them. Steps 4 to 6 need FSL. The script headers say these steps run overnight for all scans. Steps marked manual need your input. Run the steps in this order, from the project folder in WSL:
 
 1. Download the IXI T1 scans and IXI.xls into `~/ixi/raw` from [the IXI website](https://brain-development.org/ixi-dataset/).
 2. Run `~/brainenv/bin/python scripts/01_check_demographics.py`. It writes `data/participants.csv` and `data/pilot_subjects.txt`.
