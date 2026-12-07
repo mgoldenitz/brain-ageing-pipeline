@@ -117,15 +117,15 @@ In short: The brain scans were measured with standard imaging software, the pred
 - Step 11, brain image figures (processing steps, good vs failed segmentation): `scripts/17_brain_image_figures.py` (Python, nibabel, matplotlib).
 - Step 12, exploratory extra models (SVR, Gaussian process, neural network), feature importance, learning curve and outlier detection: `scripts/18_exploratory_ml.py` (Python, scikit-learn, matplotlib).
 
-Rating rules are in [QC_RATING_GUIDE.md](QC_RATING_GUIDE.md). The SQLite database (step 9) is a supporting extra and isn't part of the pre-registered analysis.
+Rating rules are in [docs/QC_RATING_GUIDE.md](docs/QC_RATING_GUIDE.md). The SQLite database (step 9) is a supporting extra and isn't part of the pre-registered analysis.
 
 ## Diagrams
 
-![Pipeline workflow](images/diagram-workflow.svg)
+![Pipeline workflow](docs/images/diagram-workflow.svg)
 
 Scripts 01 to 18 on the IXI T1 scans, by language.
 
-![Data tables](images/diagram-erd.svg)
+![Data tables](docs/images/diagram-erd.svg)
 
 ## Quality-control decisions made before unblinding (6 October 2026)
 

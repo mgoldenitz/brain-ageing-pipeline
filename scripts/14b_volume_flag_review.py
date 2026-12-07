@@ -18,7 +18,7 @@ What it does:
   3. Creates data/qc_volume_review.csv (subject, flagged, decision, note) for you to fill
      in: decision = keep or fail. An existing file is never overwritten (use --force).
 
-Decision rule (same as the subcortical "2 = Fail" in QC_RATING_GUIDE.md):
+Decision rule (same as the subcortical "2 = Fail" in docs/QC_RATING_GUIDE.md):
   fail = the outline clearly leaves the structure (spreads into neighbouring tissue or
          another structure, misses most of it, or sits in the wrong place)
   keep = the outline follows the visible anatomy, even if the structure itself is

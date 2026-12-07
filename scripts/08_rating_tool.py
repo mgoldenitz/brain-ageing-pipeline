@@ -165,7 +165,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:var(--panel);padding:10
 <span style="color:var(--muted)"><kbd>&larr;</kbd><kbd>&rarr;</kbd> move &nbsp; <kbd>Enter</kbd> keep &nbsp; <kbd>Z</kbd> zoom &nbsp; <kbd>?</kbd> guide</span>
 </footer>
 <div id="help" onclick="toggleHelp()">
-<h2>Rating guide (summary) - full version in QC_RATING_GUIDE.md</h2>
+<h2>Rating guide (summary) - full version in docs/QC_RATING_GUIDE.md</h2>
 <h3>Whole brain (top row: mask outline, grey matter)</h3>
 <p><b>0 Good</b> - mask follows the brain edge all round; clear cortical ribbon and deep grey matter.<br>
 <b>1 Minor</b> - thin strip of dura/skull inside, a little cortex clipped, mild motion blur, slightly patchy GM.<br>

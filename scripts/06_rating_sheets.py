@@ -20,7 +20,7 @@ Files written:
   data/qc_ratings.csv             fill in for the main sheets
   data/qc_ratings_practice.csv    fill in for the practice sheets
   data/qc_ratings_retest.csv      fill in for the retest sheets
-Rating rules: QC_RATING_GUIDE.md
+Rating rules: docs/QC_RATING_GUIDE.md
 
 Run from the project folder, after scripts/05_qc_images_metrics.sh has finished:
   python3 scripts/06_rating_sheets.py
