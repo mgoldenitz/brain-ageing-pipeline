@@ -1,7 +1,5 @@
 # Brain changes across the lifespan: estimating age from MRI (plain-language version)
 
-This is an easier-to-read version of the project summary. The full version, with plain-language summaries and all technical detail, is [README.md](README.md), and the original study plan is [PREREGISTRATION.md](PREREGISTRATION.md) (plain-language version: [PREREGISTRATION_PLAIN_LANGUAGE.md](PREREGISTRATION_PLAIN_LANGUAGE.md)).
-
 ## What this project asked
 
 1. How does the brain change as adults get older? How much do grey matter, white matter, cerebrospinal fluid (CSF) and deep-brain structures shrink or grow between age 20 and 86?
