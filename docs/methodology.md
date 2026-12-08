@@ -227,7 +227,7 @@ Mean absolute error (years) and correlation with age for each model:
 - Random forest (best): 7.37 years, correlation 0.82.
 - Gradient boosting: 7.39 years, correlation 0.82.
 
-H5 was supported. All models halved the baseline error, from 14.31 years to 7.37 to 7.41 years (Wilcoxon signed-rank test across 50 paired outer folds, p < .001), and the result was consistent across sensitivity analyses (best-model MAE 7.2-7.4 years). The three algorithms performed almost identically, which suggests the predictive information is in the volumes and the model choice matters little. Published models using voxel-level features typically achieve 3-5 years [NEED SPECIFIC: source for this figure]. This model used 18 regional volumes.
+H5 was supported. All models halved the baseline error, from 14.31 years to 7.37 to 7.41 years (Wilcoxon signed-rank test across 50 paired outer folds, p < .001), and the result was consistent across sensitivity analyses (best-model MAE 7.2-7.4 years). The three algorithms performed almost identically, which suggests the predictive information is in the volumes and the model choice matters little. This model used 18 regional volumes.
 
 A median-age baseline, which minimises absolute error, would be the stricter comparison. Here it gives the same error as the mean (14.25 years; `scripts/16_posthoc_checks.py`).
 

@@ -26,19 +26,18 @@ Run these in the WSL Ubuntu terminal, from the project folder:
 
 ## How to reproduce
 
-The repository holds the code, the small QC record files and the results. It does not hold the IXI scans or the processed volumes, so the steps below rebuild them. Steps 4 to 6 need FSL. The script headers say these steps run overnight for all scans. Steps marked manual need your input. Run the steps in this order, from the project folder in WSL:
+The repository holds the code, the small QC record files and the results. It does not hold the IXI scans or the processed volumes, so the steps below rebuild them. Steps 3 to 5 need FSL. The script headers say these steps run overnight for all scans. Steps marked manual need your input. Run the steps in this order, from the project folder in WSL:
 
 1. Download the IXI T1 scans and IXI.xls into `~/ixi/raw` from [the IXI website](https://brain-development.org/ixi-dataset/).
-2. Run `~/brainenv/bin/python scripts/01_check_demographics.py`. It writes `data/participants.csv` and `data/pilot_subjects.txt`.
-3. Create `data/all_subjects.txt`, with one subject ID per line for each scan that has a recorded age. [NEED SPECIFIC: no script in this repository writes this file.]
-4. Run `bash scripts/02_process_t1.sh data/all_subjects.txt`. It runs FSL on each scan and writes `data/volumes.csv`.
-5. Run `~/brainenv/bin/python scripts/03_qc_flags.py` to write the automatic flags. Rerun FIRST on the flagged scans with `scripts/04_rerun_first.sh`, as described in its header.
-6. Run `bash scripts/05_qc_images_metrics.sh data/all_subjects.txt` and `bash scripts/07_sienax.sh data/all_subjects.txt`. They make the QC images, the image-quality metrics and the head-size estimates.
-7. Manual: run `~/brainenv/bin/python scripts/06_rating_sheets.py`, then rate the scans in a browser with `~/brainenv/bin/python scripts/08_rating_tool.py`. Rating rules are in [docs/QC_RATING_GUIDE.md](docs/QC_RATING_GUIDE.md).
-8. Run `~/brainenv/bin/python scripts/14_unblind.py`. It writes `data/qc_final.csv` and `results/real/qc_report.txt`.
-9. Run `~/brainenv/bin/python scripts/14b_volume_flag_review.py`, then manually fill in the decisions in `data/qc_volume_review.csv`.
-10. Run `PYTHON="$HOME/brainenv/bin/python" bash run_all.sh`. It runs the analysis steps 09 to 18 in order.
-11. Optional: run `~/brainenv/bin/python scripts/17_brain_image_figures.py`. It needs the FSL outputs in `~/ixi/work`.
+2. Run `~/brainenv/bin/python scripts/01_check_demographics.py`. It writes `data/participants.csv`, `data/all_subjects.txt` (one ID for each scan with a recorded age) and `data/pilot_subjects.txt`.
+3. Run `bash scripts/02_process_t1.sh data/all_subjects.txt`. It runs FSL on each scan and writes `data/volumes.csv`.
+4. Run `~/brainenv/bin/python scripts/03_qc_flags.py` to write the automatic flags. Rerun FIRST on the flagged scans with `scripts/04_rerun_first.sh`, as described in its header.
+5. Run `bash scripts/05_qc_images_metrics.sh data/all_subjects.txt` and `bash scripts/07_sienax.sh data/all_subjects.txt`. They make the QC images, the image-quality metrics and the head-size estimates.
+6. Manual: run `~/brainenv/bin/python scripts/06_rating_sheets.py`, then rate the scans in a browser with `~/brainenv/bin/python scripts/08_rating_tool.py`. Rating rules are in [docs/QC_RATING_GUIDE.md](docs/QC_RATING_GUIDE.md).
+7. Run `~/brainenv/bin/python scripts/14_unblind.py`. It writes `data/qc_final.csv` and `results/real/qc_report.txt`.
+8. Run `~/brainenv/bin/python scripts/14b_volume_flag_review.py`, then manually fill in the decisions in `data/qc_volume_review.csv`.
+9. Run `PYTHON="$HOME/brainenv/bin/python" bash run_all.sh`. It runs the analysis steps 09 to 18 in order.
+10. Optional: run `~/brainenv/bin/python scripts/17_brain_image_figures.py`. It needs the FSL outputs in `~/ixi/work`.
 
 ## Repository layout
 

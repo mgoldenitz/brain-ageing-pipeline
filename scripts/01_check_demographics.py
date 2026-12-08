@@ -61,6 +61,7 @@ print("\nScans per age decade:\n",
       pd.cut(df["age"], range(10, 100, 10), right=False).value_counts().sort_index().to_string())
 
 df.to_csv(OUT / "participants.csv", index=False)
+(OUT / "all_subjects.txt").write_text("\n".join(df.dropna(subset=["age"])["subject"]) + "\n")
 
 # ---- 4. Pilot: 20 scans with an age, spread across hospitals and ages
 usable = df.dropna(subset=["age", "sex"]).copy()
