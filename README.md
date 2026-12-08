@@ -1,6 +1,6 @@
 # Brain changes across the lifespan: estimating age from MRI
 
-How does brain volume change from young adulthood to late adulthood, and can a machine-learning model predict a participant's age from their brain scan? This project answers both questions with a reproducible analysis pipeline. It uses 563 publicly available brain MRI scans from three London hospitals. A longer version of this file is in [README_PLAIN_LANGUAGE.md](README_PLAIN_LANGUAGE.md).
+How does brain volume change from young adulthood to late adulthood, and can a machine-learning model predict a participant's age from their brain scan? This project answers both questions with a reproducible analysis pipeline. It uses 563 publicly available brain MRI scans from three London hospitals. A longer version of this file is in [README_PLAIN_LANGUAGE.md](README_LONG.md).
 
 Status: the pre-registered analysis is complete (8 October 2026). H1 to H5 are supported, H6 is not supported, and H7 meets its rule but is uninformative. Terms are defined in [Terms and abbreviations](docs/methodology.md#terms-and-abbreviations). The analysis plan was pre-registered in [PREREGISTRATION.md](PREREGISTRATION.md) before any model was run (commit [063dc19](https://github.com/mgoldenitz/brain-ageing-pipeline/commit/063dc19), 5 October 2026).
 
