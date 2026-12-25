@@ -1,6 +1,6 @@
 # Brain changes across the lifespan: study plan (plain-language version)
 
-This is an easier-to-read summary of the study plan. The official, timestamped plan, with plain-language summaries next to the formal specification, is [PREREGISTRATION.md](PREREGISTRATION.md). If the two ever differ, the official version is the one that counts. Results are in [README_PLAIN_LANGUAGE.md](README_PLAIN_LANGUAGE.md).
+This is an easier-to-read summary of the study plan. The official, timestamped plan, with plain-language summaries next to the formal specification, is [PREREGISTRATION.md](PREREGISTRATION.md). If the two ever differ, the official version is the one that counts. Results are in [README_LONG.md](README_LONG.md).
 
 Author: Michael Goldenitz. Plan written: 5 October 2026, before any results were looked at.
 
