@@ -88,7 +88,7 @@ All three computer models halved the benchmark's error. They performed almost id
 
 The model worked on unfamiliar hospitals. When trained on two hospitals and tested on the third, it was about as accurate as when trained and tested within the same hospital. One caveat: the two tests used different amounts of training data, so this comparison isn't perfectly clean.
 
-For context, published models that use the full detail of brain images reach about 3-5 years of error. This model used only 18 simple measurements.
+For context, this model used only 18 simple measurements, not the full detail of the brain images.
 
 Extra findings (not part of the original predictions):
 
